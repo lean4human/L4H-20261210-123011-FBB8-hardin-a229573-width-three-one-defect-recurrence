@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123011-FBB8-hardin-a229573-width-three-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the colourings of an $n\\times 3$ array by the four available colours $0,1,2,3$ with exactly one monochromatic bond, with colours introduced in row-major order. A bond joins two horizontally, vertically, diagonally or antidiagonally adjacent cells. Equivalently, if a cell has colour $b$, each colour less than $b$ must already have appeared in an earlier cell in row-major order. Count each admissible colouring once, keeping the positions of cells fixed.\n\nProve that, for every natural number $n>5$,\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+          "title": "Hardin’s OEIS A229573 empirical recurrence for width-three one-defect colourings",
+          "value": "The recurrence gives an exact enumeration of configurations with a single unsatisfied bond in the four-colour king-lattice strip, counted up to colour relabelling."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 $n\\times 3$ 矩形方格阵列的如下着色数。可用四色为 $0,1,2,3$，水平、竖直、对角线或反对角线上相邻的两个方格之间连成一条边，恰有一条边的两端同色。着色须按行优先顺序依次引入颜色，即若某方格取颜色 $b$，则所有比 $b$ 小的颜色均已在此前的方格中出现。方格的位置固定，每种满足条件的着色计数一次。\n\n证明对每个自然数 $n>5$，均有\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+          "title": "Hardin 的 OEIS A229573 三列阵列单缺陷着色递推猜想",
+          "value": "该递推式精确枚举宽度为 3 的四色王步格带中恰有一条不满足约束的边的构型，颜色重标号视为同一构型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229573, NAME and OFFSET; FORMULA, first line: “Empirical: a(n) = 6*a(n-1) - 13*a(n-2) + 12*a(n-3) - 4*a(n-4) for n>5.”",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the OEIS entry. The individual recurrence line is unsigned and undated. TrureTuring proves the complete recurrence with the published threshold for the literal canonical counts in HardinA229573.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 (issue #30641).",
+        "revision": "b563e422e90bae1d30e3aae701aa95ea86189972",
+        "sha256": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d"
+      },
+      "state": "preparing",
+      "target_digest": "3cbfac860d97e94976c6f51cca90917e1f8dd4cef83449db33586fe909fe4201"
+    }
+  }
 }
