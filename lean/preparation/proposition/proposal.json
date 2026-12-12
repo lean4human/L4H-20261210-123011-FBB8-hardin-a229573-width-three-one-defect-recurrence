@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ count the colourings of an $n\\times 3$ array by the four available colours $0,1,2,3$",
+      "id": "strip-and-palette",
+      "lean_fragment": "  exact (Finset.univ.filter (fun f : Fin n × Fin k → Fin 4 =>\n    hardin229573OneDefect f ∧ hardin229573Normal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond joins two horizontally, vertically, diagonally or antidiagonally adjacent cells.",
+      "id": "king-adjacency",
+      "lean_fragment": "inductive Hardin229573Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardin229573Lo {n : ℕ} (i : Fin (n - 1)) : Fin n := ⟨i.val, by omega⟩\n\ndef hardin229573Hi {n : ℕ} (i : Fin (n - 1)) : Fin n := ⟨i.val + 1, by omega⟩\n\ndef hardin229573First {n k : ℕ} : Hardin229573Edge n k → Fin n × Fin k\n  | .H i j => (i, hardin229573Lo j)\n  | .V i j => (hardin229573Lo i, j)\n  | .D i j => (hardin229573Lo i, hardin229573Lo j)\n  | .A i j => (hardin229573Lo i, hardin229573Hi j)\n\ndef hardin229573Second {n k : ℕ} : Hardin229573Edge n k → Fin n × Fin k\n  | .H i j => (i, hardin229573Hi j)\n  | .V i j => (hardin229573Hi i, j)\n  | .D i j => (hardin229573Hi i, hardin229573Hi j)\n  | .A i j => (hardin229573Hi i, hardin229573Lo j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly one monochromatic bond, with colours introduced in row-major order.",
+      "id": "one-monochromatic-bond",
+      "lean_fragment": "def hardin229573Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4)\n    (e : Hardin229573Edge n k) : Prop :=\n  f (hardin229573First e) = f (hardin229573Second e)\n\ndef hardin229573OneDefect {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∃! e : Hardin229573Edge n k, hardin229573Mono f e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, if a cell has colour $b$, each colour less than $b$ must already have appeared in an earlier cell in row-major order.",
+      "id": "row-major-normal-form",
+      "lean_fragment": "def hardin229573Normal {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each admissible colouring once, keeping the positions of cells fixed.",
+      "id": "fixed-cell-count",
+      "lean_fragment": "noncomputable def hardin229573Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin k → Fin 4 =>\n    hardin229573OneDefect f ∧ hardin229573Normal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The array has free boundaries in both directions and every bond is counted once.",
+      "id": "free-boundaries-and-edge-once",
+      "lean_fragment": "inductive Hardin229573Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardin229573Lo {n : ℕ} (i : Fin (n - 1)) : Fin n := ⟨i.val, by omega⟩\n\ndef hardin229573Hi {n : ℕ} (i : Fin (n - 1)) : Fin n := ⟨i.val + 1, by omega⟩\n\ndef hardin229573First {n k : ℕ} : Hardin229573Edge n k → Fin n × Fin k\n  | .H i j => (i, hardin229573Lo j)\n  | .V i j => (hardin229573Lo i, j)\n  | .D i j => (hardin229573Lo i, hardin229573Lo j)\n  | .A i j => (hardin229573Lo i, hardin229573Hi j)\n\ndef hardin229573Second {n k : ℕ} : Hardin229573Edge n k → Fin n × Fin k\n  | .H i j => (i, hardin229573Hi j)\n  | .V i j => (hardin229573Hi i, j)\n  | .D i j => (hardin229573Hi i, hardin229573Hi j)\n  | .A i j => (hardin229573Hi i, hardin229573Lo j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS sequence starts at $n=1$. The recurrence uses integer arithmetic; its smallest asserted index is $n=6$.",
+      "id": "index-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 < n →\n    (hardin229573Count n 3 : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "    (hardin229573Count n 3 : ℤ) =\n      6 * (hardin229573Count (n - 1) 3 : ℤ) -\n      13 * (hardin229573Count (n - 2) 3 : ℤ) +\n      12 * (hardin229573Count (n - 3) 3 : ℤ) -\n      4 * (hardin229573Count (n - 4) 3 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b563e422e90bae1d30e3aae701aa95ea86189972",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact integer recurrence at every height above five for literal row-major canonical colourings. The fixed TrureTuring result gives a proof of that full equality.",
+      "credit": "R. H. Hardin authored the OEIS entry dated 26 September 2013. The recurrence line is unsigned and undated. TrureTuring contributors supplied the fixed formal result. Colin Barker signed the separate generating function on 19 September 2018.",
+      "motivation": "The count measures configurations with exactly one unsatisfied bond in the four-colour antiferromagnetic Potts model on a finite width-three king strip, up to colour relabelling.",
+      "statement": "Let $a(n)$ count the colourings of an $n\\times 3$ array by the four available colours $0,1,2,3$ with exactly one monochromatic bond, with colours introduced in row-major order. A bond joins two horizontally, vertically, diagonally or antidiagonally adjacent cells. Equivalently, if a cell has colour $b$, each colour less than $b$ must already have appeared in an earlier cell in row-major order. Count each admissible colouring once, keeping the positions of cells fixed.\n\nProve that, for every natural number $n>5$,\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "title": "Hardin’s OEIS A229573 empirical recurrence for width-three one-defect colourings"
+    },
+    "zh": {
+      "contribution": "目标把经验式写成对所有大于五的高度成立的整数等式，直接使用按行优先规范化的着色数。固定的 TrureTuring 声明证明这一完整递推。",
+      "credit": "R. H. Hardin 的 OEIS 条目署期为 2013 年 9 月 26 日，递推行本身无署名与日期。TrureTuring 团队给出固定的形式化解答。第二条经验公式为 Colin Barker 于 2018 年 9 月 19 日署名的生成函数。",
+      "motivation": "这个计数给出有限三列王步格带上四色反铁磁 Potts 模型恰有一条不满足约束的边的构型数，按颜色重标号取规范代表。",
+      "statement": "设 $a(n)$ 为 $n\\times 3$ 矩形方格阵列的如下着色数。可用四色为 $0,1,2,3$，水平、竖直、对角线或反对角线上相邻的两个方格之间连成一条边，恰有一条边的两端同色。着色须按行优先顺序依次引入颜色，即若某方格取颜色 $b$，则所有比 $b$ 小的颜色均已在此前的方格中出现。方格的位置固定，每种满足条件的着色计数一次。\n\n证明对每个自然数 $n>5$，均有\n$$\na(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).\n$$",
+      "title": "Hardin 的 OEIS A229573 三列阵列单缺陷着色递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123011-FBB8-hardin-a229573-width-three-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "Free boundaries follow the finite edge ranges. At the first admissible height six the four lagged heights are five through two, which lie within the sequence.",
+    "correspondence": {
+      "conclusion": "The natural cardinalities are cast to the integers and obey the equality with coefficients 6, −13, 12 and −4 at lags one to four.",
+      "correspondence": "The frozen README and both request languages make the same mathematical assertions. The numerical order, edge directions, strict threshold, arithmetic domain and recurrence signs agree with the frozen Lean target.",
+      "definitions": "Functions on Fin n × Fin 3 take values in Fin 4. The four in-bounds bond orientations and the row-major first-appearance condition are imposed by the frozen definitions.",
+      "hypotheses": "For each counted colouring the two filters require exactly one equal-colour bond and canonical first appearances. The only guard on the recurrence index is 5 < n over the naturals.",
+      "reviewer": "site-review-ZVOXwlCg3LairmPQPu-1hk8QEqfyFtuMLjfooGUw55U",
+      "scope": "This review covers the first empirical FORMULA line at width three. Barker’s separately listed ordinary generating function and the auxiliary closed count have distinct coordinates.",
+      "source_statement": "A229573 NAME defines the canonical one-defect colouring count. OFFSET supplies the first data index. The first empirical FORMULA line asserts the four-lag recurrence for n > 5."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own count. The proof file pins TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4 and invokes HardinA229573.result through a count correspondence.",
+    "domains": "The index is natural, with published sequence offset one, the cell domain is finite, and the arithmetic in the recurrence is integral.",
+    "nonvacuity": "Height six satisfies the guard, and the OEIS data provides the first values. A one-row pattern 0,0,1 gives an admissible colouring in the finite definition.",
+    "preparer": "site-publication-b563e422e90bae1d30e3aae701aa95ea86189972",
+    "reviewer": "site-review-ZVOXwlCg3LairmPQPu-1hk8QEqfyFtuMLjfooGUw55U",
+    "source_sha256": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d",
+    "target_digest": "3cbfac860d97e94976c6f51cca90917e1f8dd4cef83449db33586fe909fe4201"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229573, NAME and OFFSET; FORMULA, first line: “Empirical: a(n) = 6*a(n-1) - 13*a(n-2) + 12*a(n-3) - 4*a(n-4) for n>5.”",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the OEIS entry. The individual recurrence line is unsigned and undated. TrureTuring proves the complete recurrence with the published threshold for the literal canonical counts in HardinA229573.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 (issue #30641).",
+    "revision": "b563e422e90bae1d30e3aae701aa95ea86189972",
+    "sha256": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d"
+  },
+  "source_digest": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d",
+  "sources": {
+    "README.md": {
+      "sha256": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive Hardin229573Edge (n k : ℕ)\n  | H (i : Fin n) (j : Fin (k - 1))\n  | V (i : Fin (n - 1)) (j : Fin k)\n  | D (i : Fin (n - 1)) (j : Fin (k - 1))\n  | A (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardin229573Lo {n : ℕ} (i : Fin (n - 1)) : Fin n := ⟨i.val, by omega⟩\n\ndef hardin229573Hi {n : ℕ} (i : Fin (n - 1)) : Fin n := ⟨i.val + 1, by omega⟩\n\ndef hardin229573First {n k : ℕ} : Hardin229573Edge n k → Fin n × Fin k\n  | .H i j => (i, hardin229573Lo j)\n  | .V i j => (hardin229573Lo i, j)\n  | .D i j => (hardin229573Lo i, hardin229573Lo j)\n  | .A i j => (hardin229573Lo i, hardin229573Hi j)\n\ndef hardin229573Second {n k : ℕ} : Hardin229573Edge n k → Fin n × Fin k\n  | .H i j => (i, hardin229573Hi j)\n  | .V i j => (hardin229573Hi i, j)\n  | .D i j => (hardin229573Hi i, hardin229573Hi j)\n  | .A i j => (hardin229573Hi i, hardin229573Lo j)\n\ndef hardin229573Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4)\n    (e : Hardin229573Edge n k) : Prop :=\n  f (hardin229573First e) = f (hardin229573Second e)\n\ndef hardin229573OneDefect {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∃! e : Hardin229573Edge n k, hardin229573Mono f e\n\ndef hardin229573Normal {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∀ (i : Fin (n * k)) (b : Fin 4), b < f (finProdFinEquiv.symm i) →\n    ∃ j : Fin (n * k), j < i ∧ f (finProdFinEquiv.symm j) = b\n\nnoncomputable def hardin229573Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun f : Fin n × Fin k → Fin 4 =>\n    hardin229573OneDefect f ∧ hardin229573Normal f)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 < n →\n    (hardin229573Count n 3 : ℤ) =\n      6 * (hardin229573Count (n - 1) 3 : ℤ) -\n      13 * (hardin229573Count (n - 2) 3 : ℤ) +\n      12 * (hardin229573Count (n - 3) 3 : ℤ) -\n      4 * (hardin229573Count (n - 4) 3 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "3cbfac860d97e94976c6f51cca90917e1f8dd4cef83449db33586fe909fe4201"
+  },
+  "target_id": "proposition"
+}

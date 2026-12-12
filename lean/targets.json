@@ -24,6 +24,30 @@
           "value": "该递推式精确枚举宽度为 3 的四色王步格带中恰有一条不满足约束的边的构型，颜色重标号视为同一构型。"
         }
       },
+      "review": {
+        "boundary_cases": "Free boundaries follow the finite edge ranges. At the first admissible height six the four lagged heights are five through two, which lie within the sequence.",
+        "correspondence": {
+          "conclusion": "The natural cardinalities are cast to the integers and obey the equality with coefficients 6, −13, 12 and −4 at lags one to four.",
+          "correspondence": "The frozen README and both request languages make the same mathematical assertions. The numerical order, edge directions, strict threshold, arithmetic domain and recurrence signs agree with the frozen Lean target.",
+          "definitions": "Functions on Fin n × Fin 3 take values in Fin 4. The four in-bounds bond orientations and the row-major first-appearance condition are imposed by the frozen definitions.",
+          "hypotheses": "For each counted colouring the two filters require exactly one equal-colour bond and canonical first appearances. The only guard on the recurrence index is 5 < n over the naturals.",
+          "reviewer": "site-review-ZVOXwlCg3LairmPQPu-1hk8QEqfyFtuMLjfooGUw55U",
+          "scope": "This review covers the first empirical FORMULA line at width three. Barker’s separately listed ordinary generating function and the auxiliary closed count have distinct coordinates.",
+          "source_statement": "A229573 NAME defines the canonical one-defect colouring count. OFFSET supplies the first data index. The first empirical FORMULA line asserts the four-lag recurrence for n > 5."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own count. The proof file pins TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4 and invokes HardinA229573.result through a count correspondence.",
+        "domains": "The index is natural, with published sequence offset one, the cell domain is finite, and the arithmetic in the recurrence is integral.",
+        "evidence": {
+          "audit_sha256": "4982dc772a0a3a15557663bc38923771bc5167c0df53d39adedf56d495188a2a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66fa815f494ed69de81894cb789e22993ca22bb1d04936346c31a1dac26c130f"
+        },
+        "nonvacuity": "Height six satisfies the guard, and the OEIS data provides the first values. A one-row pattern 0,0,1 gives an admissible colouring in the finite definition.",
+        "preparer": "site-publication-b563e422e90bae1d30e3aae701aa95ea86189972",
+        "reviewer": "site-review-ZVOXwlCg3LairmPQPu-1hk8QEqfyFtuMLjfooGUw55U",
+        "source_sha256": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d",
+        "target_digest": "3cbfac860d97e94976c6f51cca90917e1f8dd4cef83449db33586fe909fe4201"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b563e422e90bae1d30e3aae701aa95ea86189972",
         "sha256": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3cbfac860d97e94976c6f51cca90917e1f8dd4cef83449db33586fe909fe4201"
     }
   }

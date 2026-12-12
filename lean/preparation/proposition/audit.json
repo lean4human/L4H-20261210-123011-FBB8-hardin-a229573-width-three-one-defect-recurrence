@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET starts the reported sequence at height one, for which the same finite function space is meaningful.",
+      "clause": "strip-and-palette",
+      "conclusion": "The natural number called a(n) is the cardinality of the filtered width-three function space.",
+      "definitions": "Fin n × Fin k gives the rectangle and Fin 4 has precisely the values zero through three. The target specializes k to three.",
+      "dependencies": "The target uses Mathlib finite indices, a function-space enumeration and Finset.card. The palette is intrinsic to the function type.",
+      "hypotheses": "The alphabet specifies allowed colours. Neither the source definition nor the Lean function space adds a separate surjectivity hypothesis.",
+      "nonvacuity": "At height one the row 0,0,1 is an allowed canonical colouring and gives a concrete instance of the domain.",
+      "quantifiers": "At each height n, a colouring ranges over all functions from the n-by-three cell set into the four available values.",
+      "scope_and_credit": "The dimensions and available colour values come from A229573 NAME. The recurrence alone specializes the general Lean count to width three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one the V, D and A constructor domains are empty. H still describes the adjacent cells in the lone row.",
+      "clause": "king-adjacency",
+      "conclusion": "The constructors and endpoint maps give exactly the four source directions, with no other edges in the rectangle.",
+      "definitions": "H fixes the row, V fixes the column, D increments both coordinates, and A runs from the upper-right to the lower-left endpoints.",
+      "dependencies": "The Lo and Hi helpers embed the source index and its successor into the original finite axis, with their bounds proved by omega.",
+      "hypotheses": "The varying coordinate is bounded by n minus one or k minus one wherever the next index is taken.",
+      "nonvacuity": "At height six and width three the grid has bonds in all four directions, so the adjacency condition has concrete instances.",
+      "quantifiers": "The four constructors range over every in-bounds starting position for their respective orientation.",
+      "scope_and_credit": "Both diagonal directions follow the NAME text. The Lean target concerns the finite array at width three throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Uniqueness ranges over actual bonds inside the array. Any absent orientation contributes no candidate edge.",
+      "clause": "one-monochromatic-bond",
+      "conclusion": "The count includes a colouring with one equal-colour bond and excludes colourings with zero or with multiple equal-colour bonds.",
+      "definitions": "hardin229573Mono compares f at the two endpoints. hardin229573OneDefect applies unique existence to this predicate.",
+      "dependencies": "The equality predicate uses the endpoint maps, and unique existence uses the orientation-indexed Hardin229573Edge type.",
+      "hypotheses": "The restriction is tested on the four kinds of adjacency. The row-major condition is imposed separately by the filter.",
+      "nonvacuity": "The source reports positive counts, and the one-row colouring 0,0,1 has exactly the single horizontal bond between its first two cells monochromatic.",
+      "quantifiers": "For each colouring there exists an edge whose endpoint colours coincide and every edge with that property equals it.",
+      "scope_and_credit": "The source calls this exactly one mistake. Identifying a mistake with a monochromatic bond preserves the proper-colouring convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position must have colour zero when the grid is nonempty. Unused larger colours require no witnesses.",
+      "clause": "row-major-normal-form",
+      "conclusion": "First appearances follow the order zero, one, two, three to the extent used, giving a canonical colour labelling of each admissible pattern.",
+      "definitions": "finProdFinEquiv maps a row-column pair to its row-major index. Its inverse decodes positions used by the predicate.",
+      "dependencies": "The predicate depends on finite index order and finProdFinEquiv, and its witnesses are cells of the same finite rectangle.",
+      "hypotheses": "The witness index must be strictly earlier. The comparison with the current colour is strict, and the rule applies to colours as they occur.",
+      "nonvacuity": "The row 0,0,1 satisfies the rule. Its first use of one is preceded by zero and its zero entries need no smaller colour.",
+      "quantifiers": "For every linear position and every colour strictly below the value there, an earlier position with that smaller colour is required.",
+      "scope_and_credit": "Canonicalization is by colour relabelling only. The source counts fixed cell positions, without quotienting by geometric symmetries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition works for the initial one-row strip and for every positive lagged height used in the recurrence.",
+      "clause": "fixed-cell-count",
+      "conclusion": "Distinct admissible functions on the same cells contribute separately, and the count takes one canonical labelling per colour pattern.",
+      "definitions": "Finset.univ enumerates functions, the filter applies OneDefect and Normal, and card records the number of survivors.",
+      "dependencies": "Classical decidability is used to filter a finite function space. The resulting cardinal is a natural number.",
+      "hypotheses": "Every survivor must meet both predicates. Their conjunction imposes no additional condition on unused colours or cell symmetries.",
+      "nonvacuity": "The source data reports two admissible colourings at height one and positive counts at the first recurrence heights.",
+      "quantifiers": "The enumeration ranges over each function on the fixed cell set once and keeps it exactly when both filter conditions hold.",
+      "scope_and_credit": "The OEIS A229578 cross-reference identifies this count as column three. This target fixes that column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows or columns with no available successor have no edge extending beyond them. Finite index bounds implement this directly.",
+      "clause": "free-boundaries-and-edge-once",
+      "conclusion": "No undirected bond is counted twice, since its geometric direction and the chosen start determine its unique constructor.",
+      "definitions": "H uses its left endpoint, V its upper endpoint, and each diagonal uses its upper endpoint with the matching column convention.",
+      "dependencies": "The finite orientation constructors and the Lo and Hi endpoint maps implement the edge set used by the uniqueness predicate.",
+      "hypotheses": "The index types allow an edge only when both endpoints lie inside the array. Endpoints never wrap to the opposite side.",
+      "nonvacuity": "The source one-row strip still has the two ordinary horizontal bonds between consecutive cells, despite the free boundary.",
+      "quantifiers": "Each allowed endpoint pair is represented by one orientation and one bounded position for that orientation.",
+      "scope_and_credit": "Free boundaries are the ordinary finite-grid reading of the OEIS NAME. They also match the archived literal count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the lagged heights are 5, 4, 3 and 2. Natural-number subtraction therefore has no truncation at the boundary.",
+      "clause": "index-domain",
+      "conclusion": "The least assertion is at n = 6, and there is no asserted recurrence equality at smaller heights.",
+      "definitions": "The OEIS offset 1,1 starts the external sequence at index one. The Lean cardinality is defined for every natural height.",
+      "dependencies": "The target uses the natural ordering and natural subtraction for indices, with counts cast separately for the integer equality.",
+      "hypotheses": "The recurrence premise is 5 < n alone. A separate positivity premise is redundant for n and each of the four lagged indices.",
+      "nonvacuity": "The premise is satisfiable at n = 6. The OEIS data provides entries for each index used in that first assertion.",
+      "quantifiers": "The equality is asserted for all natural heights n satisfying the strict predicate 5 < n.",
+      "scope_and_credit": "The initial index belongs to OFFSET, while the strict inequality is exactly the threshold of the first FORMULA line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison uses indices 6, 5, 4, 3 and 2 and source data lists the left-hand count as 757.",
+      "clause": "signed-recurrence",
+      "conclusion": "The coefficients are 6, minus 13, plus 12 and minus 4 at lags one, two, three and four, with a(n) alone on the left.",
+      "definitions": "Each a at its indicated lag is the width-three cardinality, cast to the integers before multiplication or subtraction.",
+      "dependencies": "The proposition uses integer casts of finite cardinalities. The separate Solution cites the fixed HardinA229573.result using count_eq.",
+      "hypotheses": "The sole recurrence guard is 5 < n. All five terms use the same definitions, fixed width, palette, and defect rule.",
+      "nonvacuity": "The formula is a universal equality over a nonempty range and the counts are defined independently of that equality.",
+      "quantifiers": "The same equality of counts holds for each natural n in the preceding quantified range, including the smallest allowed n.",
+      "scope_and_credit": "The first empirical FORMULA line is unsigned and undated. Credit for the exact Lean settlement goes to TrureTuring. Barker’s second formula is separately scoped.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66fa815f494ed69de81894cb789e22993ca22bb1d04936346c31a1dac26c130f",
+  "repository": "lean4human/L4H-20261210-123011-FBB8-hardin-a229573-width-three-one-defect-recurrence",
+  "reviewer_operation": "site-review-ZVOXwlCg3LairmPQPu-1hk8QEqfyFtuMLjfooGUw55U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the available colours, dimensions, four neighbour directions, free unwrapped boundaries, unique monochromatic bond, row-major canonical labelling, fixed positions, count domain and every part of the signed recurrence. The OEIS offset and the strict recurrence guard are accounted for separately. The first empirical FORMULA line is reproduced in full in the target. Barker’s second empirical formula is a separately recorded identity at the same source and receives an independent scope entry.",
+  "source_digest": "e3b031a2f14c4013df91ae03ac48c3eb2cbb8cd0c6e04fe228c949ff8384688d",
+  "target_id": "proposition"
+}
